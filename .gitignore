@@ -1,0 +1,4 @@
+# Ignorar arquivos markdown e textos que não devem ser versionados
+# Este projeto será hospedado via GitHub Pages, então excluímos esses arquivos do repositório.
+*.MDs
+*.texts

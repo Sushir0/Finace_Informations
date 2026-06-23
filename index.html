@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt" class="lang-pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finace - Organização Financeira Familiar / Family Financial Organization</title>
+    <meta name="description"
+        content="Controle suas finanças familiares de forma simples, inteligente e colaborativa com o Finace. / Control your family finances simply, smartly, and collaboratively with Finace.">
+    <link rel="stylesheet" href="./assets/style.css">
+    <script src="./assets/script.js" defer></script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-section">
+                <a href="./index.html" class="logo-link">
+                    <h1>Fin<span class="logo-accent">ace</span></h1>
+                </a>
+            </div>
+            <div class="language-selector" id="lang-toggle" role="region"
+                aria-label="Seletor de idioma / Language selector">
+                <button class="lang-btn" id="btn-pt" aria-label="Mudar para Português">PT</button>
+                <button class="lang-btn" id="btn-en" aria-label="Switch to English">EN</button>
+            </div>
+        </header>
+
+        <main>
+            <!-- HERO SECTION -->
+            <section class="hero">
+                <!-- Portuguese -->
+                <div class="lang-pt">
+                    <h2>Organização Financeira Familiar</h2>
+                    <p>Controle despesas, planeje o futuro e gerencie as contas da sua casa de forma simples,
+                        inteligente e colaborativa.</p>
+                </div>
+                <!-- English -->
+                <div class="lang-en">
+                    <h2>Family Financial Organization</h2>
+                    <p>Control expenses, plan the future, and manage your household bills simply, smartly, and
+                        collaboratively.</p>
+                </div>
+
+                <!-- Tech Stack Section -->
+                <div class="tech-stack" aria-label="Tecnologias utilizadas / Tech Stack">
+                    <span class="tech-tag">Kotlin</span>
+                    <span class="tech-tag">Jetpack Compose</span>
+                    <span class="tech-tag">Clean Architecture</span>
+                    <span class="tech-tag">Kotlin Flows</span>
+                    <span class="tech-tag">Koin</span>
+                    <span class="tech-tag">RoomDB</span>
+                    <span class="tech-tag">Firebase</span>
+                </div>
+
+                <div class="app-stores">
+                    <a href="#" class="store-badge" id="btn-google-play">
+                        <span class="lang-pt">Disponível no Google Play</span>
+                        <span class="lang-en">Get it on Google Play</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- FEATURES SECTION -->
+            <section class="features-section">
+                <div class="lang-pt">
+                    <h2>Engenharia e Arquitetura do Aplicativo</h2>
+                </div>
+                <div class="lang-en">
+                    <h2>Application Architecture & Engineering</h2>
+                </div>
+
+                <div class="features">
+                    <!-- Feature 1 -->
+                    <div class="feature-card">
+                        <h3 class="lang-pt">🔄 Sincronização Reativa</h3>
+                        <h3 class="lang-en">🔄 Reactive Cloud Sync</h3>
+                        <p class="lang-pt">Sincronização Reativa em Nuvem. Integração com Firebase para gerenciamento de
+                            dados multiusuário baseados no conceito de escopo por "Casa". Utiliza Kotlin Flows para
+                            garantir que múltiplos dispositivos consumam atualizações de forma dinâmica, estável e em
+                            tempo real.</p>
+                        <p class="lang-en">Reactive Cloud Sync. Seamless Firebase integration managing multi-user data
+                            based on a "Household" scoping concept. Leverages Kotlin Flows to deliver dynamic,
+                            asynchronous, and stable real-time data streaming across multiple concurrent devices.</p>
+                    </div>
+                    <!-- Feature 2 -->
+                    <div class="feature-card">
+                        <h3 class="lang-pt">🗄️ Persistência Avançada</h3>
+                        <h3 class="lang-en">🗄️ Complex Relational Persistence</h3>
+                        <p class="lang-pt">Persistência Avançada com Room. Modelagem de dados estruturada em múltiplos
+                            níveis hierárquicos (Categorias e Macro-Categorias). Implementação utilizando
+                            relacionamentos complexos no RoomDB, garantindo alta performance de leitura e integridade
+                            referencial local.</p>
+                        <p class="lang-en">Complex Relational Persistence. Financial data modeling structured into
+                            hierarchical levels (Categories and Macro-Categories). Implemented via complex relationships
+                            within RoomDB, ensuring high-performance querying and local referential integrity.</p>
+                    </div>
+                    <!-- Feature 3 -->
+                    <div class="feature-card">
+                        <h3 class="lang-pt">🔍 Motor de Filtragem Dinâmico</h3>
+                        <h3 class="lang-en">🔍 Advanced Dynamic Filtering</h3>
+                        <p class="lang-pt">Consultas Dinâmicas Cruzadas. Implementação de um sistema robusto de filtros
+                            personalizados diretamente na camada de dados (Repositories/DAOs). Permite o cruzamento de
+                            múltiplos critérios financeiros sem comprometer o desempenho da UI ou engasgar a
+                            renderização do Jetpack Compose.</p>
+                        <p class="lang-en">Advanced Dynamic Filtering. Implementation of a robust dynamic querying
+                            engine at the data layer (Repositories/DAOs). Enables multi-criteria financial data
+                            cross-referencing without compromising UI thread performance or Jetpack Compose rendering
+                            smoothness.</p>
+                    </div>
+                    <!-- Feature 4 -->
+                    <div class="feature-card">
+                        <h3 class="lang-pt">🏗️ Clean Architecture & DI</h3>
+                        <h3 class="lang-en">🏗️ Clean Architecture & DI</h3>
+                        <p class="lang-pt">Código Escalável e Testável. Arquitetura rigorosa dividida em ViewModels,
+                            UseCases e Repositories, com desacoplamento total de componentes através da injeção de
+                            dependências com Koin. Estrutura pronta para testes unitários e de comportamento.</p>
+                        <p class="lang-en">Clean Architecture & DI. Rigorous architecture layout using ViewModels,
+                            UseCases, and Repositories, ensuring strict separation of concerns. Features complete
+                            decoupling of components powered by Koin Dependency Injection, making the codebase
+                            production-ready and highly testable.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- LEGAL LINKS SECTION -->
+            <section class="legal-links">
+                <div class="lang-pt">
+                    <h2>Central de Informações Legais</h2>
+                </div>
+                <div class="lang-en">
+                    <h2>Legal Information Center</h2>
+                </div>
+                <ul>
+                    <li>
+                        <a href="./privacy-policy.html" id="link-privacy-policy">
+                            <span class="lang-pt">Política de Privacidade</span>
+                            <span class="lang-en">Privacy Policy</span>
+                            <span>➔</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./terms.html" id="link-terms">
+                            <span class="lang-pt">Termos de Uso</span>
+                            <span class="lang-en">Terms & Conditions</span>
+                            <span>➔</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./delete-account.html" id="link-delete-account">
+                            <span class="lang-pt">Excluir Minha Conta (Fluxo e Instruções)</span>
+                            <span class="lang-en">Delete My Account (Flow & Instructions)</span>
+                            <span>➔</span>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Finace por Ciro Roberto da Rocha. Todos os direitos reservados. / All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Toast Notification Widget -->
+    <div id="play-store-toast" class="toast-notification" role="status" aria-live="polite">
+        <span class="lang-pt">Aplicativo atualmente em conformidade e fase de testes fechados na Google Play Console.
+            Liberação pública em breve.</span>
+        <span class="lang-en">Application currently in compliance and closed testing phase in Google Play Console.
+            Public release coming soon.</span>
+    </div>
+</body>
+
+</html>
