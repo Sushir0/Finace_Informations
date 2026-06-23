@@ -2,3 +2,4 @@
 # Este projeto será hospedado via GitHub Pages, então excluímos esses arquivos do repositório.
 *.MDs
 *.texts
+*.idea

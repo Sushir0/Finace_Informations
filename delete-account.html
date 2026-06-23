@@ -1,13 +1,27 @@
 <!DOCTYPE html>
 <html lang="pt" class="lang-pt">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Finace - Exclusão de Conta / Account Deletion</title>
-    <meta name="description" content="Instruções para exclusão de conta e dados no aplicativo Finace. / Instructions for deleting your account and data in the Finace application.">
+    <meta name="description"
+        content="Instruções para exclusão de conta e dados no aplicativo Finace. / Instructions for deleting your account and data in the Finace application.">
     <link rel="stylesheet" href="./assets/style.css">
+    <script>
+        (function () {
+            let lang = localStorage.getItem('finace-lang');
+            if (!lang) {
+                const userLang = navigator.language || navigator.userLanguage;
+                lang = userLang.toLowerCase().startsWith('en') ? 'en' : 'pt';
+            }
+            document.documentElement.className = 'lang-' + lang;
+            document.documentElement.setAttribute('lang', lang);
+        })();
+    </script>
     <script src="./assets/script.js" defer></script>
 </head>
+
 <body>
     <div class="container">
         <header>
@@ -16,7 +30,8 @@
                     <h1>Fin<span class="logo-accent">ace</span></h1>
                 </a>
             </div>
-            <div class="language-selector" id="lang-toggle" role="region" aria-label="Seletor de idioma / Language selector">
+            <div class="language-selector" id="lang-toggle" role="region"
+                aria-label="Seletor de idioma / Language selector">
                 <button class="lang-btn" id="btn-pt" aria-label="Mudar para Português">PT</button>
                 <button class="lang-btn" id="btn-en" aria-label="Switch to English">EN</button>
             </div>
@@ -31,7 +46,7 @@
             <!-- PORTUGUESE CONTENT -->
             <article class="lang-pt" id="delete-pt">
                 <h2>Gerenciamento de Conta e Dados – Finace App</h2>
-                
+
                 <h3>Para excluir sua conta:</h3>
                 <ol>
                     <li>Abra o aplicativo <strong>Finace</strong>.</li>
@@ -49,15 +64,18 @@
                 </ol>
 
                 <h3>Informações importantes sobre a exclusão:</h3>
-                <p>Ao selecionar "Apagar Conta", todos os seus dados pessoais, transações financeiras, categorias customizadas e vínculos com dados da casa serão removidos permanentemente de nossos servidores de forma imediata e irreversível. Não mantemos histórico de dados após a confirmação da exclusão.</p>
-                <p>Isso removerá permanentemente suas transações, categorias e dados da casa, permitindo começar sua conta do zero.</p>
+                <p>Ao selecionar "Apagar Conta", todos os seus dados pessoais, transações financeiras, categorias
+                    customizadas e vínculos com dados da casa serão removidos permanentemente de nossos servidores de
+                    forma imediata e irreversível. Não mantemos histórico de dados após a confirmação da exclusão.</p>
+                <p>Isso removerá permanentemente suas transações, categorias e dados da casa, permitindo começar sua
+                    conta do zero.</p>
             </article>
 
             <!-- ENGLISH CONTENT -->
             <article class="lang-en" id="delete-en">
                 <h2>Account and Data Management – Finace App</h2>
                 <p><em>Language: Portuguese (app not translated to English yet)</em></p>
-                
+
                 <h3>To delete your account:</h3>
                 <ol>
                     <li>Open the <strong>Finace</strong> app.</li>
@@ -75,8 +93,11 @@
                 </ol>
 
                 <h3>Important information about deletion:</h3>
-                <p>When you select "Apagar Conta" (Delete Account), all your personal data, financial transactions, custom categories, and household data links will be permanently, immediately, and irreversibly deleted from our servers. We do not retain any data history after deletion is confirmed.</p>
-                <p>This will permanently remove your transactions, categories, and household data, allowing you to start your account from scratch.</p>
+                <p>When you select "Apagar Conta" (Delete Account), all your personal data, financial transactions,
+                    custom categories, and household data links will be permanently, immediately, and irreversibly
+                    deleted from our servers. We do not retain any data history after deletion is confirmed.</p>
+                <p>This will permanently remove your transactions, categories, and household data, allowing you to start
+                    your account from scratch.</p>
             </article>
         </main>
 
@@ -85,4 +106,5 @@
         </footer>
     </div>
 </body>
+
 </html>

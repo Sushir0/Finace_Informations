@@ -1,25 +1,16 @@
 /* Finace Docs Hub - Multi-language Script */
 
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Detect language preference: URL param -> localStorage -> browser language
-    const urlParams = new URLSearchParams(window.location.search);
-    let currentLang = urlParams.get('lang');
-
-    if (!currentLang) {
-        try {
-            currentLang = localStorage.getItem('finace-lang');
-        } catch (e) {
-            console.warn('localStorage is restricted:', e);
-        }
-    }
+    // 1. Detect language preference: localStorage -> browser language
+    let currentLang = localStorage.getItem('finace-lang');
 
     if (!currentLang) {
         const userLang = navigator.language || navigator.userLanguage;
         currentLang = userLang.toLowerCase().startsWith('en') ? 'en' : 'pt';
     }
 
-    // 2. Set initial language
-    setLanguage(currentLang);
+    // 2. Set initial language (Sync UI with localStorage)
+    setLanguage(currentLang, false);
 
     // 3. Setup toggle event listeners
     const btnPt = document.getElementById('btn-pt');
@@ -46,15 +37,15 @@ document.addEventListener('DOMContentLoaded', () => {
     if (btnGooglePlay && playStoreToast) {
         btnGooglePlay.addEventListener('click', (e) => {
             e.preventDefault();
-            
+
             // Show toast
             playStoreToast.classList.add('show');
-            
+
             // Clear existing timeout if clicked repeatedly
             if (toastTimeout) {
                 clearTimeout(toastTimeout);
             }
-            
+
             // Auto hide after 4 seconds
             toastTimeout = setTimeout(() => {
                 playStoreToast.classList.remove('show');
@@ -63,51 +54,31 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
+// 5. Listen for storage changes in other tabs
+window.addEventListener('storage', (event) => {
+    if (event.key === 'finace-lang' && event.newValue) {
+        setLanguage(event.newValue, false);
+    }
+});
+
 /**
- * Updates the document language classes, saves preference, and updates internal links.
+ * Updates the document language classes and saves preference.
  * @param {string} lang - 'pt' or 'en'
+ * @param {boolean} save - whether to explicitly write to localStorage
  */
-function setLanguage(lang) {
+function setLanguage(lang, save = true) {
+    if (!lang) return;
+
     const htmlElement = document.documentElement;
-    if (lang === 'en') {
-        htmlElement.classList.remove('lang-pt');
-        htmlElement.classList.add('lang-en');
-        htmlElement.setAttribute('lang', 'en');
-    } else {
-        htmlElement.classList.remove('lang-en');
-        htmlElement.classList.add('lang-pt');
-        htmlElement.setAttribute('lang', 'pt');
-    }
+    htmlElement.classList.remove('lang-pt', 'lang-en');
+    htmlElement.classList.add('lang-' + lang);
+    htmlElement.setAttribute('lang', lang);
 
-    try {
-        localStorage.setItem('finace-lang', lang);
-    } catch (e) {
-        console.warn('localStorage saving is restricted:', e);
-    }
-
-    // Update all local internal links to carry over the chosen language
-    updateInternalLinks(lang);
-}
-
-/**
- * Appends or updates the 'lang' query parameter for all internal relative HTML links.
- * @param {string} lang - 'pt' or 'en'
- */
-function updateInternalLinks(lang) {
-    const links = document.querySelectorAll('a');
-    links.forEach(link => {
-        const href = link.getAttribute('href');
-        // Match relative paths, .html links, but exclude mailto, anchors, and external urls
-        if (href && (href.startsWith('./') || href.endsWith('.html') || (!href.startsWith('http') && !href.startsWith('mailto:') && !href.startsWith('#')))) {
-            try {
-                const urlParts = href.split('?');
-                const basePath = urlParts[0];
-                const params = new URLSearchParams(urlParts[1] || '');
-                params.set('lang', lang);
-                link.setAttribute('href', `${basePath}?${params.toString()}`);
-            } catch (e) {
-                console.error('Error updating link href:', e);
-            }
+    if (save) {
+        try {
+            localStorage.setItem('finace-lang', lang);
+        } catch (e) {
+            // Silently fail if localStorage is restricted
         }
-    });
+    }
 }

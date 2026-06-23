@@ -8,6 +8,17 @@
     <meta name="description"
         content="Controle suas finanças familiares de forma simples, inteligente e colaborativa com o Finace. / Control your family finances simply, smartly, and collaboratively with Finace.">
     <link rel="stylesheet" href="./assets/style.css">
+    <script>
+        (function () {
+            let lang = localStorage.getItem('finace-lang');
+            if (!lang) {
+                const userLang = navigator.language || navigator.userLanguage;
+                lang = userLang.toLowerCase().startsWith('en') ? 'en' : 'pt';
+            }
+            document.documentElement.className = 'lang-' + lang;
+            document.documentElement.setAttribute('lang', lang);
+        })();
+    </script>
     <script src="./assets/script.js" defer></script>
 </head>
 
