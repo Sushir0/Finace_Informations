@@ -65,10 +65,18 @@
                 </div>
 
                 <div class="app-stores">
-                    <a href="#" class="store-badge" id="btn-google-play">
-                        <span class="lang-pt">Disponível no Google Play</span>
-                        <span class="lang-en">Get it on Google Play</span>
-                    </a>
+                    <div class="badge-container">
+                        <a href="#" class="store-badge" id="btn-google-play">
+                            <div class="store-text">
+                                <span class="lang-pt">Disponível no Google Play</span>
+                                <span class="lang-en">Get it on Google Play</span>
+                            </div>
+                            <span class="badge-tag">
+                                <span class="lang-pt">TESTE FECHADO</span>
+                                <span class="lang-en">CLOSED BETA</span>
+                            </span>
+                        </a>
+                    </div>
                 </div>
             </section>
 
@@ -173,6 +181,27 @@
         </footer>
     </div>
 
+    <!-- Modal Structure -->
+    <div id="download-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-content">
+            <button class="modal-close" id="close-modal" aria-label="Fechar modal">&times;</button>
+
+            <div class="lang-pt">
+                <h2 id="modal-title">Você está a um passo do Finace!</h2>
+                <p>O aplicativo está em fase de teste fechado direto pela Google Play para garantirmos a máxima estabilidade antes do lançamento oficial.</p>
+                <p>Ao clicar abaixo, você será redirecionado para a página oficial do Google, onde basta clicar em <strong>'Aceitar Convite'</strong> (ou 'Tornar-se Testador') para liberar o download no seu celular.</p>
+                <a href="https://play.google.com/apps/testing/com.ciroroberto.finance" target="_blank" class="modal-action-btn">Requisitar Acesso e Baixar</a>
+            </div>
+
+            <div class="lang-en">
+                <h2 id="modal-title-en">You're one step away from Finace!</h2>
+                <p>The app is currently in a closed testing phase on Google Play to ensure maximum stability before the official launch.</p>
+                <p>By clicking below, you will be redirected to the official Google page, where you just need to click <strong>'Accept Invite'</strong> (or 'Become a Tester') to enable the download on your phone.</p>
+                <a href="https://play.google.com/apps/testing/com.ciroroberto.finance" target="_blank" class="modal-action-btn">Request Access and Download</a>
+            </div>
+        </div>
+    </div>
+
     <!-- Toast Notification Widget -->
     <div id="play-store-toast" class="toast-notification" role="status" aria-live="polite">
         <span class="lang-pt">Aplicativo atualmente em conformidade e fase de testes fechados na Google Play Console.
@@ -180,6 +209,7 @@
         <span class="lang-en">Application currently in compliance and closed testing phase in Google Play Console.
             Public release coming soon.</span>
     </div>
+
 </body>
 
 </html>
