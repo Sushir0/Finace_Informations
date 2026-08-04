@@ -29,31 +29,18 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 4. Setup Google Play Button Modal Event Listener
+    // 4. Setup Google Play Button Toast Notification (Optional)
     const btnGooglePlay = document.getElementById('btn-google-play');
-    const modal = document.getElementById('download-modal');
-    const closeModal = document.getElementById('close-modal');
+    const toast = document.getElementById('play-store-toast');
 
-    if (btnGooglePlay && modal) {
-        btnGooglePlay.addEventListener('click', (e) => {
-            e.preventDefault();
-            modal.classList.add('active');
-            document.body.style.overflow = 'hidden'; // Prevent scrolling background
+    if (btnGooglePlay && toast) {
+        btnGooglePlay.addEventListener('mouseenter', () => {
+            toast.classList.add('active');
         });
-    }
-
-    if (closeModal && modal) {
-        closeModal.addEventListener('click', () => {
-            modal.classList.remove('active');
-            document.body.style.overflow = '';
-        });
-
-        // Close on overlay click
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) {
-                modal.classList.remove('active');
-                document.body.style.overflow = '';
-            }
+        btnGooglePlay.addEventListener('mouseleave', () => {
+            setTimeout(() => {
+                toast.classList.remove('active');
+            }, 3000);
         });
     }
 });
