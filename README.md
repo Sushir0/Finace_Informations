@@ -20,6 +20,16 @@ O core do Finace foi totalmente reconstruído do zero para garantir alta perform
 
 ---
 
+## 📲 Download e Disponibilidade
+
+O aplicativo **Finace** já está disponível para o público na Google Play Store. Você pode baixar e começar a organizar suas finanças familiares agora mesmo:
+
+[![Disponível no Google Play](https://play.google.com/intl/en_us/badges/static/images/badges/pt-br_badge_web_generic.png)](https://play.google.com/store/apps/details?id=com.ciroroberto.finance)
+
+*Nota: O selo do Google Play e a respectiva marca são marcas registradas da Google LLC.*
+
+---
+
 ## 🚀 Sobre esta Landing Page
 
 O site foi desenvolvido seguindo preceitos de design limpo, dark mode funcional e foco em métricas de leitura rápida para recrutadores técnicos e engenheiros de software. 
